@@ -1,7 +1,7 @@
-# BrokerZero: presentation pack
+# BroBroker: presentation pack
 
 ## 1. One-line pitch
-BrokerZero is an AI property advisor with no commission: it estimates a fair price range from real listings, shows the evidence behind it, and lets you practise the negotiation before you meet the seller.
+BroBroker is an AI property advisor with no commission: it estimates a fair price range from real listings, shows the evidence behind it, and lets you practise the negotiation before you meet the seller.
 
 ## 2. Three-minute demo script (use the sample property)
 1. (15 s) Problem: "Most buyers cannot tell if an asking price is fair, and brokers earn only when you buy."

@@ -1,4 +1,4 @@
-// BrokerZero types (mirroring the backend responses used by the UI), auth store and local-storage helpers.
+// BroBroker types (mirroring the backend responses used by the UI), auth store and local-storage helpers.
 import { useEffect, useState, useSyncExternalStore } from "react";
 import { ApiError, setAuthTokenGetter } from "@/lib/api";
 

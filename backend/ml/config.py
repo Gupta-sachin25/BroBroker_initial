@@ -9,17 +9,17 @@ ARTIFACTS_DIR = ML_DIR / "artifacts"
 REPORTS_DIR = ML_DIR / "reports"
 LEGACY_DIR = ML_DIR / "legacy"
 
-RAW_DATASET = RAW_DIR / "brokerzero_improved_v2.csv"
-CLEAN_DATASET = PROCESSED_DIR / "brokerzero_clean_v3.csv.gz"
+RAW_DATASET = RAW_DIR / "brobroker_improved_v2.csv"
+CLEAN_DATASET = PROCESSED_DIR / "brobroker_clean_v3.csv.gz"
 DATASET_REGISTRY = DATA_DIR / "dataset_registry.json"
 SPLIT_FILE = PROCESSED_DIR / "split_v3.json"
 
-LEGACY_MODEL = LEGACY_DIR / "brokerzero_final_model_v2.joblib"
+LEGACY_MODEL = LEGACY_DIR / "brobroker_final_model_v2.joblib"
 LEGACY_CARD = LEGACY_DIR / "model_card.json"
 DATA_SOURCES = LEGACY_DIR / "data_sources.json"
 
 MODEL_REGISTRY = ARTIFACTS_DIR / "model_registry.json"
-CURRENT_MODEL_FILE = ARTIFACTS_DIR / "brokerzero_model_v3.joblib"
+CURRENT_MODEL_FILE = ARTIFACTS_DIR / "brobroker_model_v3.joblib"
 
 RANDOM_STATE = 7
 EARTH_R_KM = 6371.0

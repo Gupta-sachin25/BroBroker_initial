@@ -1,11 +1,11 @@
-# BrokerZero: final status report
+# BroBroker: final status report
 
 Test run: `python -m pytest tests/test_ml_unit.py tests/test_api.py` gives **38 passed**. Metrics come from `ml/reports/MODEL_REPORT.md` (untouched test set of 7,015 listings).
 
 ## Completed and tested
 | Feature | Files | Tests / evidence |
 |---|---|---|
-| Improved price model (LightGBM, Huber loss, log ₹/sqft target, 38 leak-free features) | `ml/train.py`, `ml/features.py`, `ml/models.py`, `ml/artifacts/brokerzero_model_v3.joblib` | Same untouched test set: median error **15.5% vs 17.2%** (legacy recipe re-trained on the same split), within 20% **61.4% vs 56.0%**, within 30% 77.6% vs 72.5%, R² 0.795 vs 0.781. Unseen localities: 18.5% vs 21.0%. Known localities: 12.2% vs 13.4%. Mumbai: 14.8% vs 24.1%. `test_model_card_and_registry`, `test_unseen_test_records_metrics_reproducible` |
+| Improved price model (LightGBM, Huber loss, log ₹/sqft target, 38 leak-free features) | `ml/train.py`, `ml/features.py`, `ml/models.py`, `ml/artifacts/brobroker_model_v3.joblib` | Same untouched test set: median error **15.5% vs 17.2%** (legacy recipe re-trained on the same split), within 20% **61.4% vs 56.0%**, within 30% 77.6% vs 72.5%, R² 0.795 vs 0.781. Unseen localities: 18.5% vs 21.0%. Known localities: 12.2% vs 13.4%. Mumbai: 14.8% vs 24.1%. `test_model_card_and_registry`, `test_unseen_test_records_metrics_reproducible` |
 | Old vs new comparison report | `ml/reports/MODEL_REPORT.md`, `ml/reports/evaluation_report_v3.json`, `ml/legacy_recipe.py` | Generated from measured outputs (`python -m ml.report`) |
 | Validation strategy | `ml/train.py` | Fixed saved split (`data/processed/split_v3.json`): 15% of localities held out plus 15% near-duplicate unit groups. 3-seed repeated group CV inside the training data for selection and tuning. Train and test overlap checked in tests |
 | Multiple algorithms + tuning | `ml/train.py` | 15 candidates (HistGB ×3 losses/targets + 3 tuned, LightGBM ×3 + 3 tuned, RandomForest, ExtraTrees, GradientBoosting), plus an ensemble check |

@@ -2,7 +2,7 @@
 import pathlib
 import zipfile
 
-ZIP_PATH = pathlib.Path(__file__).resolve().parents[2] / "exports" / "BrokerZero_v3_20261218.zip"
+ZIP_PATH = pathlib.Path(__file__).resolve().parents[2] / "exports" / "BroBroker_v3_20261218.zip"
 
 
 def test_export_zip_contains_no_env_file():
@@ -12,7 +12,7 @@ def test_export_zip_contains_no_env_file():
         assert env_files == [], f"found .env files inside zip: {env_files}"
         # .env.example is fine and expected to exist is not mandatory, but if present should not be .env itself
         assert any(n.endswith("backend/README.md") for n in names), "README.md missing from package"
-        assert any(n.endswith("brokerzero_model_v3.joblib") for n in names), "model artifact missing from package"
+        assert any(n.endswith("brobroker_model_v3.joblib") for n in names), "model artifact missing from package"
 
 
 def test_export_zip_contains_no_sk_emergent_secret():

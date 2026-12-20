@@ -1,7 +1,7 @@
-"""BrokerZero price API.
+"""BroBroker price API.
 Run:  pip install fastapi uvicorn scikit-learn pandas numpy joblib
       uvicorn api:app --host 0.0.0.0 --port 8000
-Needs brokerzero_final_model_v2.joblib and brokerzero_improved_v2.csv in the same folder.
+Needs brobroker_final_model_v2.joblib and brobroker_improved_v2.csv in the same folder.
 All adjustment percentages below are ASSUMPTIONS (market norms), not learned from data."""
 import os, math, warnings
 import numpy as np, pandas as pd, joblib
@@ -13,11 +13,11 @@ from nbr import multi_nbr, hav as _hav
 warnings.filterwarnings("ignore")
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-BUNDLE = joblib.load(os.path.join(HERE, "brokerzero_final_model_v2.joblib"))
+BUNDLE = joblib.load(os.path.join(HERE, "brobroker_final_model_v2.joblib"))
 MODEL, FEATURES = BUNDLE["model"], BUNDLE["features"]
 FAIR_LOW, FAIR_HIGH = BUNDLE["fair_low"], BUNDLE["fair_high"]
 
-DF = pd.read_csv(os.path.join(HERE, "brokerzero_improved_v2.csv"))
+DF = pd.read_csv(os.path.join(HERE, "brobroker_improved_v2.csv"))
 REF = DF[DF.source == "B_challenge"].reset_index(drop=True)          # listings with real coordinates
 CITY_CENTER = REF.groupby("city")[["latitude", "longitude"]].median()
 LOC_CENTER = REF.groupby(["city", "locality"])[["latitude", "longitude"]].median()
@@ -101,7 +101,7 @@ def planned_upside(p: PredictIn):
     return base * math.exp(-p.planned_distance_km / ADJ["planned_decay_km"])
 
 
-app = FastAPI(title="BrokerZero API")
+app = FastAPI(title="BroBroker API")
 app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["*"], allow_headers=["*"])
 
 
@@ -376,8 +376,8 @@ def _pdf(p: PredictIn):
     inr = lambda x: f"Rs {x / 1e5:,.1f} lakh" if x < 1e7 else f"Rs {x / 1e7:,.2f} crore"
     st = getSampleStyleSheet(); H = ParagraphStyle("h", parent=st["Heading2"], textColor=colors.HexColor("#0B1B3A")); N = st["BodyText"]
     small = ParagraphStyle("s", parent=N, fontSize=8, textColor=colors.HexColor("#4B5565"))
-    buf = io.BytesIO(); doc = SimpleDocTemplate(buf, pagesize=A4, leftMargin=18 * mm, rightMargin=18 * mm, topMargin=16 * mm, bottomMargin=16 * mm, title="BrokerZero estimate")
-    S = [Paragraph("BrokerZero: property estimate report", st["Title"]),
+    buf = io.BytesIO(); doc = SimpleDocTemplate(buf, pagesize=A4, leftMargin=18 * mm, rightMargin=18 * mm, topMargin=16 * mm, bottomMargin=16 * mm, title="BroBroker estimate")
+    S = [Paragraph("BroBroker: property estimate report", st["Title"]),
          Paragraph(f"{p.locality.title()}, {p.city} | {p.bhk} BHK | {p.sqft:,.0f} sq ft | Generated {res['valuation_date']}", N), Spacer(1, 6),
          Paragraph("Model estimate (not an official valuation or a guaranteed sale price)", H)]
     t = Table([["Estimated fair value", "Range", "Unit rate", "Data quality"],
@@ -405,4 +405,4 @@ def _pdf(p: PredictIn):
 
 @app.post("/report")
 def report(p: PredictIn):
-    return Response(content=_pdf(p), media_type="application/pdf", headers={"Content-Disposition": 'attachment; filename="BrokerZero_report.pdf"'})
+    return Response(content=_pdf(p), media_type="application/pdf", headers={"Content-Disposition": 'attachment; filename="BroBroker_report.pdf"'})

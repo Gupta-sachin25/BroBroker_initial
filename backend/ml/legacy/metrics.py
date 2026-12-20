@@ -9,7 +9,7 @@ from sklearn.pipeline import Pipeline
 from sklearn.metrics import r2_score
 from nbr import hav, multi_nbr
 W="/home/claude/work"
-ALL=pd.read_csv(W+"/brokerzero_improved.csv")
+ALL=pd.read_csv(W+"/brobroker_improved.csv")
 D=ALL[ALL.source=="B_challenge"].reset_index(drop=True); D["posted_by"]=D.posted_by.fillna("NA")
 cen=D.groupby("city")[["latitude","longitude"]].median()
 D["dist_center_km"]=hav(D.latitude,D.longitude,D.city.map(cen.latitude),D.city.map(cen.longitude)); D["logsqft"]=np.log(D.sqft)

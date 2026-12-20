@@ -1,13 +1,13 @@
-# BrokerZero SPEC
+# BroBroker SPEC
 
 Indian property price estimation + buyer assistance. This job is backend/ML only. The frontend is the untouched template starter page; the user forbade frontend changes.
 
 ## Data
-- Raw file: `backend/ml/data/raw/brokerzero_improved_v2.csv` (57,135 real listings, asking prices). Source B (Kaggle challenge, 28,216 rows with coordinates) trains the model. Source A (metro, 28,919 rows) is supplementary only.
-- Clean file: `backend/ml/data/processed/brokerzero_clean_v3.csv.gz`, built by `python -m ml.data_pipeline`. 27,244 training-eligible rows.
+- Raw file: `backend/ml/data/raw/brobroker_improved_v2.csv` (57,135 real listings, asking prices). Source B (Kaggle challenge, 28,216 rows with coordinates) trains the model. Source A (metro, 28,919 rows) is supplementary only.
+- Clean file: `backend/ml/data/processed/brobroker_clean_v3.csv.gz`, built by `python -m ml.data_pipeline`. 27,244 training-eligible rows.
 
 ## Price model
-- v3: LightGBM Huber on log(price/sqft), loaded from `ml/artifacts/brokerzero_model_v3.joblib`. The v2 backup is in `ml/legacy/`.
+- v3: LightGBM Huber on log(price/sqft), loaded from `ml/artifacts/brobroker_model_v3.joblib`. The v2 backup is in `ml/legacy/`.
 - Test metrics: median error 15.5% (legacy 17.2%), within 20% 61.4%.
 - Reliability tiers: strong_locality / some_locality give High, nearby_only gives Medium, sparse gives Low.
 

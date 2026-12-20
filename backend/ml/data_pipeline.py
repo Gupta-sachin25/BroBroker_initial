@@ -1,4 +1,4 @@
-"""Reusable, reproducible cleaning pipeline for BrokerZero listing data.
+"""Reusable, reproducible cleaning pipeline for BroBroker listing data.
 
 Usage:  cd /app/backend && python -m ml.data_pipeline [--raw path.csv]
 

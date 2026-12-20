@@ -82,6 +82,17 @@
   background-size: 24px 24px;
 }
 
+.bz-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  animation: bz-backdrop-in 0.9s ease-out both;
+}
+@keyframes bz-backdrop-in { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+
 html[data-tab-hidden="true"] .bz-ambient {
   animation-play-state: paused !important;
 }

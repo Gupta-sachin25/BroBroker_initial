@@ -79,7 +79,7 @@ def run(url: str | None = DEFAULT_URL, file: Path | None = None) -> dict:
     if file:
         content = Path(file).read_bytes()
     else:
-        req = urllib.request.Request(url, headers={"User-Agent": "BrokerZero-data-pipeline"})
+        req = urllib.request.Request(url, headers={"User-Agent": "BroBroker-data-pipeline"})
         with urllib.request.urlopen(req, timeout=60) as r:
             content = r.read()
     tmp = EXTERNAL_DIR / "_incoming.csv"

@@ -19,6 +19,7 @@ import { toast } from "sonner";
 import { apiPost } from "@/lib/api";
 import { authStore, errMsg, useAuth, type User } from "@/lib/bz";
 import { queryClient } from "@/lib/queryClient";
+import { PageBackdrop } from "@/components/PageBackdrop";
 import { ErrorDoodle, FooterSkyline, LogoMark, MascotBot } from "@/components/doodles";
 
 const NAV = [
@@ -133,7 +134,7 @@ export default function Layout({ children }: { children: ReactNode }) {
   const navRef = useRef<HTMLElement>(null);
   const drawerRef = useRef<HTMLDivElement>(null);
   const [pill, setPill] = useState({ x: 0, w: 0, show: false });
-  const active = NAV.find((n) => n.match.includes(pathname))?.to;
+  const active = NAV.find((n) => (n.match as readonly string[]).includes(pathname))?.to;
   const initial = (user?.name?.trim() || user?.email?.trim() || "")[0]?.toUpperCase() || "";
 
   useEffect(() => {
@@ -201,6 +202,7 @@ export default function Layout({ children }: { children: ReactNode }) {
   return (
     <div className="relative flex min-h-screen flex-col">
       <div className="bz-bg-stage" aria-hidden />
+      <PageBackdrop />
 
       <div className="sticky top-0 z-40 px-4 pt-3">
         <header

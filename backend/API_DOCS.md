@@ -1,9 +1,9 @@
-# BrokerZero API (v3)
+# BroBroker API (v3)
 
 Base path: `/api`. Live interactive docs: `/api/docs` (OpenAPI JSON at `/api/openapi.json`).
 All prices are in INR. Errors use the FastAPI format `{"detail": ...}`: **422** for invalid input (including an unknown city), **404** when a resource is missing, **409** when an action is not allowed in the current negotiation state, and **503** when the AI provider is temporarily unavailable.
 
-Legacy clients: every original BrokerZero endpoint keeps its path, now with an `/api` prefix (for example `/predict` becomes `/api/predict`). Its request body and response fields are unchanged. New fields were added alongside them.
+Legacy clients: every original BroBroker endpoint keeps its path, now with an `/api` prefix (for example `/predict` becomes `/api/predict`). Its request body and response fields are unchanged. New fields were added alongside them.
 
 ## Valuation
 | Method | Path | Purpose |

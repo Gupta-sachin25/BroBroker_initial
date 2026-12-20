@@ -11,7 +11,7 @@ from ml import hpi as H
 
 log = logging.getLogger("services.hpi")
 
-# BrokerZero city label -> RBI HPI city. Only same-city / same-district matches; no proxies (e.g. Gurgaon is NOT mapped to Delhi).
+# BroBroker city label -> RBI HPI city. Only same-city / same-district matches; no proxies (e.g. Gurgaon is NOT mapped to Delhi).
 CITY_MAP = {"Bangalore": "Bangalore", "Bengaluru": "Bangalore", "Noida": "Gautam Buddha Nagar", "Greater Noida": "Gautam Buddha Nagar",
             "Secunderabad": "Hyderabad", "Hyderabad": "Hyderabad", "Delhi": "Delhi", "New Delhi": "Delhi", "Trivandrum": "Thiruvananthapuram"}
 NOTE = ("Official RBI index of registered-transaction prices for the whole city (not this locality). It is shown for context only and is NOT "

@@ -1,10 +1,10 @@
 # Image Credits & Licenses
 
-All illustrations and photos in `frontend/public/images/` are either original vector SVGs created for BrokerZero or freely licensed Pexels photographs downloaded locally (never hotlinked).
+All illustrations and photos in `frontend/public/images/` are either original vector SVGs created for BroBroker or freely licensed Pexels photographs downloaded locally (never hotlinked).
 
-## Original SVG Illustrations (BrokerZero)
+## Original SVG Illustrations (BroBroker)
 - `hero-skyline.svg` — Futuristic Indian city skyline with glowing windows and valuation telemetry arc.
-- `ai-orb.svg` — BrokerZero AI orb mascot.
+- `ai-orb.svg` — BroBroker AI orb mascot.
 - `seller-stubborn.svg` — Seller avatar (Stubborn persona, arms crossed).
 - `seller-friendly.svg` — Seller avatar (Friendly persona, smiling).
 - `seller-hurry.svg` — Seller avatar (In a hurry persona, checking watch).

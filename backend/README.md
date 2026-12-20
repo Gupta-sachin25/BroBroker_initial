@@ -1,4 +1,4 @@
-# BrokerZero backend: price model, AI assistant, negotiation engine
+# BroBroker backend: price model, AI assistant, negotiation engine
 
 FastAPI + MongoDB backend. All ML code is in `backend/ml/`, the runtime services are in `backend/services/`, and the HTTP routes are in `backend/routers/`.
 Interactive API docs are at **`/api/docs`** (Swagger) and `/api/redoc`. The frontend is not part of this work and was not modified.
@@ -7,7 +7,7 @@ Interactive API docs are at **`/api/docs`** (Swagger) and `/api/redoc`. The fron
 ```
 backend/
   server.py                 FastAPI app; mounts routers under /api; loads the price model once at start-up
-  routers/valuation.py      legacy BrokerZero endpoints (/predict, /cities, ... /report) + /models/* monitoring
+  routers/valuation.py      legacy BroBroker endpoints (/predict, /cities, ... /report) + /models/* monitoring
   routers/ai.py             /assistant/*  and  /negotiation/*
   routers/extras.py         /amenities /compare /heatmap /locality-score
   routers/accounts.py       /auth/* /me /saved /alerts /checklist/*
@@ -28,10 +28,10 @@ backend/
     hpi.py                  official RBI city House Price Index: fetch, validate (base year = 100, 18 cities, no gaps), version
     monitoring.py           data-drift report (PSI, city mix) for logged prediction requests
     report.py               renders reports/MODEL_REPORT.md from the measured JSON
-    data/raw/               original dataset (brokerzero_improved_v2.csv, as delivered)
-    data/processed/         cleaned dataset (brokerzero_clean_v3.csv.gz) + saved train/test split
+    data/raw/               original dataset (brobroker_improved_v2.csv, as delivered)
+    data/processed/         cleaned dataset (brobroker_clean_v3.csv.gz) + saved train/test split
     data/dataset_registry.json   dataset versions (sha256 of raw + clean), sources, pipeline
-    artifacts/              brokerzero_model_v3.joblib, model_card_v3.json, model_registry.json
+    artifacts/              brobroker_model_v3.joblib, model_card_v3.json, model_registry.json
     reports/                data_quality_report.json, evaluation_report_v3.json, MODEL_REPORT.md, test_predictions_v3.csv
     legacy/                 original v2 API, model (backup), scripts, docs (unchanged)
   tests/test_ml_unit.py     pipeline / leakage / artifact / negotiation-engine tests (in-process)
@@ -59,7 +59,7 @@ sudo supervisorctl restart backend   # load the new model
 ```
 For a new dataset: put the CSV in `ml/data/raw/` and run `python -m ml.data_pipeline --raw ml/data/raw/<file>.csv`.
 `validate_schema` rejects files with missing columns, non-numeric values, synthetic rows or an unknown `source`. Each source must be registered in `PRICE_TYPE_BY_SOURCE` with its price type, so asking prices and transaction prices are never mixed silently.
-`train.py` writes the new model as `brokerzero_model_v3.joblib` **only** if it beats the legacy recipe on the untouched test set. Otherwise it is saved as `*_not_promoted.joblib`. The v2 model in `ml/legacy/` is never deleted. Set `PRICE_MODEL=legacy` to serve the backup.
+`train.py` writes the new model as `brobroker_model_v3.joblib` **only** if it beats the legacy recipe on the untouched test set. Otherwise it is saved as `*_not_promoted.joblib`. The v2 model in `ml/legacy/` is never deleted. Set `PRICE_MODEL=legacy` to serve the backup.
 
 ## Tests
 ```bash

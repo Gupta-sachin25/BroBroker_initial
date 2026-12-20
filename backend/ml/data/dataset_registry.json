@@ -3,9 +3,9 @@
   {
    "version": "v3-b25826006a",
    "created_at": "2026-12-18T17:05:17.420957+00:00",
-   "raw_file": "brokerzero_improved_v2.csv",
+   "raw_file": "brobroker_improved_v2.csv",
    "raw_sha256": "b25826006a6c6331988a42f7dad5ccee93097ad54d77cb80e989b8295c023de0",
-   "clean_file": "brokerzero_clean_v3.csv.gz",
+   "clean_file": "brobroker_clean_v3.csv.gz",
    "clean_sha256": "88f57d49e9f5789ecc3f851344021c7bee8376b1d84e91c1af6f5e831b89f1fb",
    "rows": 57135,
    "train_eligible_rows": 27244,

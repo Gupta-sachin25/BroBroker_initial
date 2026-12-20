@@ -1,4 +1,4 @@
-"""Valuation + market-data endpoints (legacy BrokerZero API, now under /api) + model/monitoring endpoints."""
+"""Valuation + market-data endpoints (legacy BroBroker API, now under /api) + model/monitoring endpoints."""
 from __future__ import annotations
 
 import io

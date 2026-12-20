@@ -48,7 +48,7 @@ async def aclient():
 # --- app-specific fixtures below this line ---
 
 EXPORT_TOKEN_FILE = pathlib.Path(__file__).resolve().parents[2] / "exports" / ".token"
-EXPORT_ZIP_NAME = "BrokerZero_v3_20261218.zip"
+EXPORT_ZIP_NAME = "BroBroker_v3_20261218.zip"
 
 
 @pytest.fixture(scope="session")

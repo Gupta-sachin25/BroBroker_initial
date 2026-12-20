@@ -1,8 +1,8 @@
 """Valuation service: loads the promoted price model ONCE and answers predictions + reference-data queries.
 
 Model choice at start-up (logged):
-  * ml/artifacts/brokerzero_model_v3.joblib if it exists (only written when it beat the legacy model on the untouched test)
-  * otherwise the legacy v2 artifact (ml/legacy/brokerzero_final_model_v2.joblib) through the legacy feature recipe.
+  * ml/artifacts/brobroker_model_v3.joblib if it exists (only written when it beat the legacy model on the untouched test)
+  * otherwise the legacy v2 artifact (ml/legacy/brobroker_final_model_v2.joblib) through the legacy feature recipe.
 Set PRICE_MODEL=legacy to force the backup model.
 """
 from __future__ import annotations

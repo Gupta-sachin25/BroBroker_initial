@@ -1,4 +1,4 @@
-"""Reproducible training + model selection for the BrokerZero v3 price model.
+"""Reproducible training + model selection for the BroBroker v3 price model.
 
     cd /app/backend && python -m ml.train            # full run: experiments, test, intervals, artifact, reports
     cd /app/backend && python -m ml.train --quick    # fewer candidates (smoke test of the pipeline)
@@ -276,14 +276,14 @@ def main(quick=False):
         "data_dates": "no listing dates in the source files; time-based validation not possible",
     }
     joblib.dump({"models": prod_models, "feature_builder": fb_all, "features": FEATURES, "card": card, "train_profile": train_profile},
-                C.CURRENT_MODEL_FILE if promote else C.ARTIFACTS_DIR / f"brokerzero_model_{version}_not_promoted.joblib", compress=3)
+                C.CURRENT_MODEL_FILE if promote else C.ARTIFACTS_DIR / f"brobroker_model_{version}_not_promoted.joblib", compress=3)
     (C.ARTIFACTS_DIR / "model_card_v3.json").write_text(json.dumps(card, indent=1))
     reg = json.loads(C.MODEL_REGISTRY.read_text()) if C.MODEL_REGISTRY.exists() else {"models": []}
-    reg["models"].append({"version": version, "file": C.CURRENT_MODEL_FILE.name if promote else f"brokerzero_model_{version}_not_promoted.joblib",
+    reg["models"].append({"version": version, "file": C.CURRENT_MODEL_FILE.name if promote else f"brobroker_model_{version}_not_promoted.joblib",
                           "dataset_version": dataset_version, "algorithm": card["algorithm"], "test_all": v3["all"], "promoted": bool(promote),
                           "created_at": card["created_at"]})
     if not any(m["version"] == "v2-legacy" for m in reg["models"]):
-        reg["models"].insert(0, {"version": "v2-legacy", "file": "../legacy/brokerzero_final_model_v2.joblib", "algorithm": "HistGradientBoosting abs loss, log(price)",
+        reg["models"].insert(0, {"version": "v2-legacy", "file": "../legacy/brobroker_final_model_v2.joblib", "algorithm": "HistGradientBoosting abs loss, log(price)",
                                  "test_all_retrained_on_v3_split": legacy_retrained["all"], "promoted": False, "role": "backup"})
     if promote:
         reg["current"] = version

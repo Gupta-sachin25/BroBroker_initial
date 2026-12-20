@@ -1,4 +1,4 @@
-"""Leak-free feature engineering for the BrokerZero v3 price model.
+"""Leak-free feature engineering for the BroBroker v3 price model.
 
 All target-derived statistics (city / locality / neighbour price levels) are computed from a
 REFERENCE set that never contains the row being predicted:
